@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Start Session</title>
+    <style>
+        body { text-align:center; font-family:Arial; margin-top:70px; background:lightblue; }
+        button { background:#007bff; color:white; padding:15px 30px; border:none; border-radius:8px; font-size:18px; cursor:pointer; }
+        button:hover { background:#0056b3; }
+        video { margin-top:30px; width:80%; max-width:700px; border-radius:8px; border:2px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <button id="startBtn">START SESSION</button>
+    <div id="videoContainer"></div>
+
+    <script>
+        document.getElementById("startBtn").addEventListener("click", async () => {
+            const res = await fetch("/start-session/");
+            const data = await res.json();
+
+            alert("Session Created!\nShare this URL:\n" + data.userurl);
+
+            document.getElementById("videoContainer").innerHTML = `
+                <h3>Session Active: ${data.session_id}</h3>
+                <p>Share this link with students: <a href="${data.userurl}" target="_blank">${data.userurl}</a></p>
+                <video controls>
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    Your browser does not support video.
+                </video>
+            `;
+        });
+    </script>
+</body>
+</html>
+

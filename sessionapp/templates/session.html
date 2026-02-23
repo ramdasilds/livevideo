@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Live Session</title>
+    <style>
+        body { text-align:center; font-family:Arial; margin-top:70px; }
+        video { margin-top:30px; width:80%; max-width:700px; border-radius:8px; border:2px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>Welcome to Live Session</h1>
+    <h3>Session ID: {{ session.unique_id }}</h3>
+    <video controls>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</body>
+</html>
